@@ -1,0 +1,8 @@
+/* ==========================================================================
+   Point d'entrée CSS — importe les trois couches du design system.
+   Ordre : tokens (variables) → base (typo, reset) → composants.
+   ========================================================================== */
+
+@import './tokens.css';
+@import './base.css';
+@import './components.css';

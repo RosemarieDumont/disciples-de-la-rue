@@ -1,0 +1,1089 @@
+/* ==========================================================================
+   COMPOSANTS — header, boutons, héros, cartes versets, footer…
+   Organisé section par section ; chaque bloc est indépendant et modifiable.
+   ========================================================================== */
+
+/* =====================================================
+   1. HEADER & NAVIGATION
+   ===================================================== */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--header-height);
+  background: color-mix(in srgb, var(--color-primary-deep) 62%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(232, 161, 61, 0.16);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.site-header.is-scrolled {
+  background: color-mix(in srgb, var(--color-primary-deep) 92%, transparent);
+  box-shadow: 0 8px 30px -14px rgba(0, 0, 0, 0.5);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+/* Logo : icône SVG + texte */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--color-warm);
+}
+
+.brand svg {
+  width: 2.15rem;
+  height: 2.15rem;
+  flex-shrink: 0;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.12rem;
+  letter-spacing: 0.01em;
+  color: var(--color-warm);
+  line-height: 1.1;
+}
+
+.brand:hover .brand__name {
+  color: var(--color-accent-soft);
+}
+
+/* Navigation */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(var(--space-4), 2.5vw, var(--space-6));
+}
+
+.site-nav a:not(.btn) {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-cream-soft);
+  text-decoration: none;
+  padding: 0.4rem 0.1rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.site-nav a:not(.btn):hover {
+  color: var(--color-accent);
+}
+
+.site-nav a[aria-current='page'] {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* Bouton hamburger — visible sur mobile seulement */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.nav-toggle__bar {
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-warm);
+  transition: translate 0.25s ease, rotate 0.25s ease, opacity 0.2s ease;
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle__bar:nth-child(1) {
+  translate: 0 7px;
+  rotate: 45deg;
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle__bar:nth-child(3) {
+  translate: 0 -7px;
+  rotate: -45deg;
+}
+
+@media (max-width: 767px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .site-nav {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-4) var(--space-5) var(--space-6);
+    background: var(--color-primary-deep);
+    border-bottom: 1px solid rgba(232, 161, 61, 0.2);
+    box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.55);
+
+    /* fermé par défaut */
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -8px;
+    transition: opacity 0.25s ease, translate 0.25s ease, visibility 0.25s;
+  }
+
+  .site-nav.is-open {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .site-nav a:not(.btn) {
+    font-size: 1.15rem;
+    padding: 0.9rem 0.25rem;
+    border-bottom: 1px solid rgba(247, 241, 232, 0.08);
+  }
+
+  .site-nav a[aria-current='page'] {
+    border-bottom-color: var(--color-accent);
+  }
+
+  .site-nav .btn {
+    margin-top: var(--space-5);
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav {
+    transition: none;
+  }
+}
+
+/* =====================================================
+   2. BOUTONS
+   ===================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px; /* cible tactile confortable */
+  padding: 0.8rem 1.7rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    translate 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover {
+    translate: 0 -2px;
+  }
+}
+
+/* Bouton principal — doré (Soutenir, Faire un don) */
+.btn--primary {
+  background: var(--color-accent);
+  color: var(--color-primary-deep);
+  box-shadow: 0 8px 22px -10px rgba(232, 161, 61, 0.65);
+}
+
+.btn--primary:hover {
+  background: #f0b055;
+  color: var(--color-primary-deep);
+  box-shadow: 0 12px 26px -10px rgba(232, 161, 61, 0.75);
+}
+
+/* Bouton secondaire — contour (sur fond clair) */
+.btn--outline {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: transparent;
+}
+
+.btn--outline:hover {
+  background: var(--color-primary);
+  color: var(--color-warm);
+}
+
+/* Bouton secondaire — contour clair (sur fond sombre / photo) */
+.btn--outline-light {
+  border-color: rgba(247, 241, 232, 0.75);
+  color: var(--color-warm);
+  background: rgba(21, 40, 64, 0.25);
+}
+
+.btn--outline-light:hover {
+  background: var(--color-warm);
+  color: var(--color-primary-deep);
+  border-color: var(--color-warm);
+}
+
+/* =====================================================
+   3. HÉROS (accueil plein écran + héros de pages)
+   ===================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  padding-block: calc(var(--header-height) + var(--space-6)) clamp(4rem, 10vh, 7rem);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Léger zoom lent au chargement — désactivé si animations réduites */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__img {
+    animation: hero-zoom 9s ease-out both;
+  }
+
+  @keyframes hero-zoom {
+    from { scale: 1.07; }
+    to { scale: 1; }
+  }
+}
+
+/* Voile bleu nuit dégradé pour la lisibilité du texte */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(21, 40, 64, 0.62) 0%,
+      rgba(21, 40, 64, 0.28) 42%,
+      rgba(21, 40, 64, 0.88) 100%
+    );
+}
+
+.hero__content {
+  max-width: 44rem;
+}
+
+.hero__content .eyebrow {
+  color: var(--color-accent);
+}
+
+.hero h1 {
+  margin-top: var(--space-4);
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  color: var(--color-light);
+  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hero__tagline {
+  margin-top: var(--space-4);
+  max-width: 34rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1.8vw + 0.8rem, 1.5rem);
+  line-height: 1.5;
+  color: var(--color-cream-soft);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: clamp(var(--space-6), 4vh, var(--space-7));
+}
+
+/* Apparition en douceur du contenu du héros, élément par élément */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__content > * {
+    opacity: 0;
+    translate: 0 22px;
+    animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .hero__content > *:nth-child(1) { animation-delay: 0.15s; }
+  .hero__content > *:nth-child(2) { animation-delay: 0.3s; }
+  .hero__content > *:nth-child(3) { animation-delay: 0.45s; }
+  .hero__content > *:nth-child(4) { animation-delay: 0.6s; }
+
+  @keyframes hero-rise {
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+/* Petit indicateur de défilement */
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.1rem;
+  translate: -50% 0;
+  color: rgba(247, 241, 232, 0.7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__scroll {
+    animation: scroll-bob 2.2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(7px); }
+  }
+}
+
+@media (max-height: 560px) {
+  .hero__scroll {
+    display: none;
+  }
+}
+
+/* Héros courts des pages intérieures */
+.page-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(21rem, 52svh, 30rem);
+  padding-block: calc(var(--header-height) + var(--space-6)) var(--space-7);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.page-hero__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.page-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(21, 40, 64, 0.55) 0%,
+    rgba(21, 40, 64, 0.35) 45%,
+    rgba(21, 40, 64, 0.85) 100%
+  );
+}
+
+.page-hero h1 {
+  margin-top: var(--space-3);
+  color: var(--color-light);
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.35);
+}
+
+.page-hero .eyebrow {
+  color: var(--color-accent);
+}
+
+/* =====================================================
+   4. CARTE VERSET — composant réutilisable
+   Pour ajouter un verset ailleurs : copier ce bloc HTML
+   (blockquote.verse-card) et changer le texte + la référence.
+   ===================================================== */
+
+.verse-card {
+  position: relative;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: clamp(2.25rem, 5vw, 3.5rem) clamp(1.75rem, 5vw, 3.5rem);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(232, 161, 61, 0.16), transparent 55%),
+    var(--color-primary);
+  color: var(--color-warm);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lift);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Grand guillemet décoratif */
+.verse-card::before {
+  content: '«';
+  position: absolute;
+  top: -1.4rem;
+  left: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 9rem;
+  line-height: 1;
+  color: rgba(232, 161, 61, 0.16);
+  pointer-events: none;
+}
+
+.verse-card p {
+  position: relative;
+  margin-inline: auto;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs-verse);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.verse-card cite {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: var(--space-5);
+  font-style: normal;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.verse-card cite::before,
+.verse-card cite::after {
+  content: '';
+  width: 1.6rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.65;
+}
+
+/* Variante posée sur une section déjà bleu nuit */
+.section--primary .verse-card {
+  box-shadow: none;
+  background: radial-gradient(circle at 18% 12%, rgba(232, 161, 61, 0.14), transparent 55%),
+    rgba(247, 241, 232, 0.04);
+  border: 1px solid rgba(232, 161, 61, 0.22);
+}
+
+/* =====================================================
+   5. CARTES (« Chaque vendredi soir », soutien…)
+   ===================================================== */
+
+.card-grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--color-light);
+  border: 1px solid rgba(31, 58, 95, 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  transition: translate 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    translate: 0 -5px;
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+.card__icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-deep);
+}
+
+.card__icon svg {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.card h3 {
+  color: var(--color-primary);
+}
+
+.card p {
+  color: var(--color-muted);
+}
+
+.card .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Note douce sous un bouton (ex. verset 2 Corinthiens 9:7) */
+.card__note {
+  font-size: var(--fs-small);
+  font-style: italic;
+  font-family: var(--font-display);
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+/* =====================================================
+   6. LISTE « Ce que nous faisons » (page Mission)
+   ===================================================== */
+
+.deeds {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .deeds {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+}
+
+.deeds li {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 1rem 1.2rem;
+  background: var(--color-light);
+  border: 1px solid rgba(31, 58, 95, 0.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.deeds svg {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.15rem;
+  color: var(--color-accent-deep);
+}
+
+.deeds strong {
+  color: var(--color-primary);
+}
+
+/* =====================================================
+   7. GALERIE PHOTOS (page Mission)
+   ===================================================== */
+
+.gallery {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.gallery figure {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-light);
+  border: 1px solid rgba(31, 58, 95, 0.08);
+  box-shadow: var(--shadow-soft);
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: scale 0.5s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gallery figure:hover img {
+    scale: 1.04;
+  }
+}
+
+.gallery figcaption {
+  padding: 0.9rem 1.2rem 1.1rem;
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+}
+
+/* =====================================================
+   8. MÉDIA EN DEUX COLONNES (texte + photo/vidéo)
+   ===================================================== */
+
+.split {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+}
+
+.split__text h2 {
+  margin-top: var(--space-3);
+}
+
+.split__text p {
+  margin-top: var(--space-4);
+  color: var(--color-muted);
+}
+
+/* Carte photo (ex. photo portrait des coulisses) */
+.photo-card {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-light);
+  border: 1px solid rgba(31, 58, 95, 0.08);
+  box-shadow: var(--shadow-lift);
+}
+
+.photo-card img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.photo-card--portrait img {
+  aspect-ratio: 3 / 4;
+}
+
+.photo-card figcaption {
+  padding: 0.9rem 1.2rem 1.1rem;
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+}
+
+/* =====================================================
+   9. FAÇADE VIDÉO YOUTUBE (chargée seulement au clic)
+   ===================================================== */
+
+.video-facade {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--color-primary-deep);
+  box-shadow: var(--shadow-lift);
+}
+
+.video-facade__button {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.video-facade__button img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.92;
+  transition: opacity 0.25s ease, scale 0.4s ease;
+}
+
+.video-facade__button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(21, 40, 64, 0.1), rgba(21, 40, 64, 0.45));
+}
+
+.video-facade__play {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 4.6rem;
+  height: 4.6rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-primary-deep);
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
+  transition: scale 0.2s ease, background 0.2s ease;
+}
+
+.video-facade__play svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  margin-left: 4px; /* centre optiquement le triangle */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .video-facade__button:hover .video-facade__play {
+    scale: 1.08;
+  }
+
+  .video-facade__button:hover img {
+    scale: 1.03;
+  }
+}
+
+.video-facade iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* =====================================================
+   10. BANDE D'APPEL À L'ACTION (photo + voile bleu)
+   ===================================================== */
+
+.cta-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(4.5rem, 12vw, 8rem);
+  text-align: center;
+  color: var(--color-warm);
+}
+
+.cta-band__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.cta-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(21, 40, 64, 0.82), rgba(31, 58, 95, 0.88));
+}
+
+.cta-band h2 {
+  color: var(--color-light);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.3);
+}
+
+.cta-band p {
+  margin: var(--space-4) auto 0;
+  max-width: 36rem;
+  color: var(--color-cream-soft);
+  font-size: var(--fs-lead);
+}
+
+.cta-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+/* =====================================================
+   11. PARTENAIRES (page Qui nous sommes)
+   ===================================================== */
+
+.partners {
+  display: grid;
+  gap: var(--space-4);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .partners {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+.partners li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 1.2rem 1.4rem;
+  background: var(--color-light);
+  border: 1px solid rgba(31, 58, 95, 0.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.partners a {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* Monogramme rond doré */
+.partners .monogram {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-deep);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+.partners span:not(.monogram) {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.partners small {
+  display: block;
+  font-weight: 400;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+/* =====================================================
+   12. FORMULAIRE DE CONTACT (page Soutenir)
+   ===================================================== */
+
+.contact-form {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--color-light);
+  border: 1px solid rgba(31, 58, 95, 0.1);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.contact-form label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+  font-size: var(--fs-small);
+  color: var(--color-primary);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  color: var(--color-dark);
+  background: var(--color-warm);
+  border: 1px solid rgba(31, 58, 95, 0.22);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 8.5rem;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(232, 161, 61, 0.28);
+}
+
+.contact-form button {
+  justify-self: start;
+}
+
+.contact-form__hint {
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+}
+
+/* =====================================================
+   13. FOOTER
+   ===================================================== */
+
+.site-footer {
+  background: var(--color-primary-deep);
+  color: var(--color-cream-soft);
+  padding-block: var(--space-8) var(--space-5);
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .site-footer__grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: var(--space-7);
+  }
+}
+
+.site-footer .brand__name {
+  font-size: 1.25rem;
+}
+
+.site-footer__verse {
+  margin-top: var(--space-4);
+  max-width: 30rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--color-cream-soft);
+}
+
+.site-footer__verse cite {
+  display: block;
+  margin-top: 0.4rem;
+  font-style: normal;
+  font-size: var(--fs-small);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.site-footer__meta {
+  margin-top: var(--space-4);
+  font-size: var(--fs-small);
+  line-height: 1.8;
+}
+
+.site-footer h2 {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.site-footer ul {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.site-footer a {
+  color: var(--color-cream-soft);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer .btn {
+  margin-top: var(--space-4);
+}
+
+.site-footer__bottom {
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(247, 241, 232, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+  font-size: var(--fs-small);
+  color: rgba(247, 241, 232, 0.65);
+}
+
+/* =====================================================
+   14. PETITS PLUS
+   ===================================================== */
+
+/* Bloc 1 Corinthiens 13 — le pilier de l'œuvre */
+.pillar {
+  position: relative;
+  max-width: 40rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.pillar p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw + 0.7rem, 1.7rem);
+  line-height: 1.7;
+  color: var(--color-primary);
+  text-wrap: balance;
+}
+
+.pillar strong {
+  color: var(--color-accent-deep);
+  font-weight: 600;
+}
+
+.pillar cite {
+  display: inline-block;
+  margin-top: var(--space-4);
+  font-style: normal;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent-deep);
+}

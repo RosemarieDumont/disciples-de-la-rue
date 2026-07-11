@@ -1,0 +1,6 @@
+# Disciples de la rue — tout le site est public
+User-agent: *
+Allow: /
+
+# Remplacer [URL-DU-SITE] par l'adresse finale du site (ex. https://disciplesdelarue.ca)
+Sitemap: [URL-DU-SITE]/sitemap.xml

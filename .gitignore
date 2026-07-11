@@ -1,0 +1,20 @@
+# Dépendances
+node_modules/
+
+# Build
+dist/
+
+# Fichiers temporaires / extraction
+_extract/
+
+# Éditeurs & OS
+.DS_Store
+Thumbs.db
+*.local
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Journaux
+*.log
+npm-debug.log*
